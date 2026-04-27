@@ -1,0 +1,866 @@
+/* 1. Variables & Global Reset */
+:root {
+    --primary-dark: #1a1a1a;
+    --accent-gold: #c5a059;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.98);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --nav-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    padding-top: var(--nav-height); 
+    background-color: #f9f9f9;
+    overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+}
+
+/* 2. Navigation Bar */
+.museum-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center; /* Vertical center */
+    padding: 0 2rem;
+}
+
+/* 3. Logo */
+.logo {
+    margin-right: auto; /* Pushes everything else to the right */
+}
+
+.logo a {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary-dark);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* 4. Desktop Navigation & CTA */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem; /* Clean spacing between links */
+    align-items: center;
+    margin-right: 3rem; /* Space between last link and button */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold);
+}
+
+/* Elegant Hover Underline */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent-gold);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Ticket Button - No size changes, just stable positioning */
+.btn-tickets {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    border: 1px solid var(--primary-dark);
+    display: inline-block;
+    white-space: nowrap; /* Prevents text wrapping */
+}
+
+.btn-tickets:hover {
+    background-color: transparent;
+    color: var(--primary-dark);
+}
+
+/* 5. Mobile Layout & Logic */
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    z-index: 1001;
+}
+
+.mobile-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-dark);
+    margin: 3px 0;
+    transition: var(--transition);
+}
+
+/* MOBILE VIEW - The Senior Dev Way */
+@media (max-width: 1024px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 70%; /* Side drawer style */
+        max-width: 300px;
+        background: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        margin-right: 0;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        transform: translateX(100%); /* Hidden off-screen */
+        transition: transform 0.4s ease-in-out;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        transform: translateX(0); /* Slides in */
+    }
+
+    .mobile-toggle {
+        display: flex;
+        margin-left: 1.5rem;
+    }
+
+    .nav-cta {
+        margin-left: auto; /* Keeps button visible on mobile header */
+    }
+
+    /* Adjust button for mobile header space */
+    .btn-tickets {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.75rem;
+    }
+}
+/* =========================================
+   🏛️ HERO SECTION
+========================================= */
+
+.hero {
+    /* POSITIONING: Perfect centering using Grid */
+    display: grid;
+    place-items: center; /* Centers .hero-content both X and Y */
+    
+    /* SIZE: Full viewport height minus the fixed nav height */
+    height: calc(100vh - var(--nav-height));
+    width: 100%;
+    
+    /* BACKGROUND: Immersive & Readable */
+    /* 👇 YOU CHANGE THE IMAGE HERE 👇 */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), /* Dark Overlay for Readability */
+        url('https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=2000'); /* Placeholder: High-end Gallery */
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Optional: Creates a parallax effect on scroll */
+    
+    /* TEXT */
+    color: var(--white);
+    text-align: center;
+    padding: 0 2rem;
+}
+
+.hero-content {
+    /* Constrain width for better readability of the description */
+    max-width: 800px; 
+}
+
+.hero-title {
+    /* Serif font for elegance */
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; /* Scaled for desktop */
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero-description {
+    /* Sans-serif for readability */
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9); /* Slightly muted white for better UI */
+}
+
+/* EXPLORE BUTTON */
+.btn-explore {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    
+    /* A bold, thick border for the main CTA */
+    border: 2px solid var(--white);
+    
+    transition: var(--transition);
+}
+
+.btn-explore:hover {
+    background-color: var(--white);
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   📱 HERO RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+    .hero {
+        /* On mobile, parallax background can be glitchy, so we disable attachment fixed */
+        background-attachment: scroll;
+        height: 80vh; /* Slightly shorter on mobile */
+    }
+
+    .hero-title {
+        font-size: 2.5rem; /* Scale down text for smaller screens */
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .btn-explore {
+        padding: 0.8rem 2rem;
+        font-size: 0.8rem;
+    }
+}
+/* 1. Updated Palette Variables */
+:root {
+    --ivory: #F5F1E8;
+    --soft-gray: #D9D9D9;
+    --charcoal: #1C1C1C;
+    --warm-stone: #B8B2A7;
+    --muted-gold: #C5A059;
+}
+
+.exhibitions {
+    padding: 100px 2rem;
+    background-color: var(--ivory);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.sub-title {
+    font-family: 'Inter', sans-serif;
+    color: var(--muted-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--charcoal);
+    margin-top: 10px;
+}
+
+.accent-line {
+    width: 60px;
+    height: 2px;
+    background-color: var(--muted-gold);
+    margin: 20px auto;
+}
+
+/* 2. Grid Layout */
+.exhibition-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* 3. Card Styling */
+.exhibit-card {
+    background: transparent;
+    transition: var(--transition);
+}
+
+.exhibit-image {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+    background-color: var(--soft-gray); /* Placeholder color */
+}
+
+.exhibit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.exhibit-card:hover .exhibit-image img {
+    transform: scale(1.08);
+}
+
+.exhibit-date {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--charcoal);
+    color: var(--ivory);
+    padding: 10px 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.exhibit-info {
+    padding: 30px 0;
+}
+
+.exhibit-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--charcoal);
+    margin-bottom: 15px;
+}
+
+.exhibit-info p {
+    font-family: 'Inter', sans-serif;
+    color: var(--warm-stone);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    height: 50px; /* Keeps card heights consistent */
+}
+
+.view-details {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--soft-gray);
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.view-details:hover {
+    color: var(--muted-gold);
+    border-bottom: 1px solid var(--muted-gold);
+}
+
+/* 4. Mobile Adjustments */
+@media (max-width: 480px) {
+    .exhibit-image {
+        height: 350px;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+}
+/* =========================================
+   🏛️ COLLECTIONS: DARK THEME & IMAGES
+========================================= */
+
+.collections {
+    padding: 120px 2rem;
+    background-color: var(--charcoal); /* #1C1C1C */
+    color: var(--ivory);
+    overflow: hidden;
+    position: relative;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+/* The Vertical Thread - Subtle on Dark */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom, 
+        transparent, 
+        var(--warm-stone) 15%, 
+        var(--warm-stone) 85%, 
+        transparent
+    );
+    opacity: 0.3;
+}
+
+.timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 50%;
+    position: relative;
+    margin-bottom: 120px;
+    width: 100%;
+    
+    /* Animation Initial State */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 50%;
+}
+
+/* Center Dot with Glow */
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background-color: var(--charcoal);
+    border: 2px solid var(--muted-gold);
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 0 15px var(--muted-gold);
+}
+
+/* Content Box */
+.timeline-content {
+    padding: 0 50px;
+    width: 100%;
+}
+
+/* 🖼️ IMAGE STYLING */
+.timeline-img-box {
+    width: 100%;
+    height: 250px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(217, 217, 217, 0.1); /* Soft Gray border */
+    background-color: #252525;
+}
+
+.timeline-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) brightness(80%);
+    transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+.timeline-item:hover .timeline-img-box img {
+    filter: grayscale(0%) brightness(100%);
+    transform: scale(1.05);
+}
+
+/* Typography Adjustments */
+.timeline-date {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    color: var(--muted-gold);
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.timeline-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--ivory);
+    margin-bottom: 15px;
+}
+
+.timeline-content p {
+    font-family: 'Inter', sans-serif;
+    color: var(--warm-stone);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* Show Class */
+.timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 📱 MOBILE VIEW (Senior Refactoring) */
+@media (max-width: 768px) {
+    .timeline-line { left: 30px; transform: none; }
+    .timeline-dot { left: 30px; transform: translateX(-50%); }
+    
+    .timeline-item, .timeline-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 60px;
+        padding-right: 0;
+        margin-bottom: 70px;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content {
+        text-align: left;
+    }
+
+    .timeline-content h3 { font-size: 1.5rem; }
+}
+:root {
+    --gold: #C5A059;
+    --dark: #121212;
+    --ivory: #F4F1EA;
+    --text-gray: #4a4a4a;
+}
+
+.about-fine-arts {
+    padding: 120px 5%;
+    background-color: var(--ivory);
+    overflow: hidden;
+}
+
+/* Editorial Feature Layout */
+.about-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+.feature-image {
+    position: relative;
+    height: 600px;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 20px 20px 0px var(--gold); /* The "Gallery" shadow */
+}
+
+.feature-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.feature-text p {
+    line-height: 1.8;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+}
+
+.divider {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 40px 0;
+}
+
+/* Visitor Grid - Polaroid Style */
+.visitor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.visitor-card {
+    background: #fff;
+    padding: 10px 10px 40px 10px; /* Polaroid bottom space */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transform: rotate(var(--rotation, -2deg)); /* Adds a casual museum-wall feel */
+}
+
+/* Staggered rotation for variety */
+.visitor-card:nth-child(even) { --rotation: 2deg; }
+.visitor-card:nth-child(3n) { --rotation: -1deg; }
+
+.visitor-card:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+
+/* Motto Section Styling */
+.motto-section {
+    padding: 150px 10%;
+    background: linear-gradient(rgba(18,18,18,0.9), rgba(18,18,18,0.9)), url('finearts.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--ivory);
+    text-align: center;
+}
+
+.motto-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-style: italic;
+    max-width: 900px;
+    margin: 0 auto 30px;
+}
+
+.motto-author {
+    letter-spacing: 5px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+    .about-feature { grid-template-columns: 1fr; }
+    .feature-image { height: 400px; }
+}
+.motto-section {
+    padding: 120px 5%;
+    background-color: var(--dark); /* Using the #121212 from previous steps */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a subtle decorative background element */
+.motto-section::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--gold);
+    filter: blur(150px);
+    opacity: 0.15;
+    z-index: 1;
+}
+
+.motto-container {
+    max-width: 900px;
+    z-index: 2;
+}
+
+.motto-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.4;
+    color: var(--ivory);
+    font-style: italic;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.motto-author {
+    font-family: 'Inter', sans-serif;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: block;
+}
+
+/* Custom Animation for this section: Subtle Zoom & Fade */
+.motto-section .animate-item {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.motto-section .animate-item.show {
+    opacity: 1;
+    transform: scale(1);
+}
+/* Contact Section Styling */
+.contact{
+    padding: 100px 5%;
+    background-color: var(--ivory);
+}
+
+.contact-container { max-width: 1100px; margin: 0 auto; }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.info-item { margin-top: 30px; line-height: 1.6; }
+.info-item a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+/* Form Styling */
+.contact-form-box form { display: flex; flex-direction: column; gap: 15px; }
+.contact-form-box input, 
+.contact-form-box textarea {
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.3s;
+}
+.contact-form-box input:focus, 
+.contact-form-box textarea:focus { border-color: var(--gold); }
+
+.btn-submit {
+    background: var(--dark);
+    color: #fff;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+.btn-submit:hover { background: var(--gold); }
+
+/* Footer Styling */
+.main-footer {
+    background: var(--dark);
+    color: #fff;
+    padding: 80px 5% 30px;
+    border-top: 1px solid rgba(197, 160, 89, 0.3); /* Subtle gold border */
+}
+
+.footer-container { max-width: 1100px; margin: 0 auto; }
+
+/* Branding Section */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.school-logo {
+    height: 70px; /* Adjust based on your logo shape */
+    width: auto;
+    filter: grayscale(1) brightness(1.5); /* Makes logo blend with the dark theme */
+    transition: filter 0.3s;
+}
+
+.school-logo:hover { filter: grayscale(0) brightness(1); }
+
+.project-code {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Developers Section */
+.footer-developers {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.footer-developers h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.dev-grid span {
+    transition: color 0.3s;
+}
+
+.dev-grid span:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    font-size: 0.75rem;
+    opacity: 0.4;
+    letter-spacing: 1px;
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+    .footer-top { flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+    .logo-group { flex-direction: column; }
+    .dev-grid { grid-template-columns: 1fr 1fr; }
+}
